@@ -1,59 +1,48 @@
-# Friendwish
+# FriendWish — frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.2.
+Клиентское приложение на Angular. Для входа и работы со списками желаний нужен запущенный REST API и PostgreSQL. [Настройка и запуск backend](../backend/README.md).
 
-## Development server
+## Требования
 
-To start a local development server, run:
+- Node.js 24 от 24.15, Node.js 22 от 22.22.3 или Node.js 26 и новее.
+- npm из комплекта Node.js.
+- .NET SDK 10, PostgreSQL и dotnet-ef для API.
 
-```bash
-ng serve
-```
+## Локальный запуск
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Клонируйте репозиторий и перейдите в его корень.
 
 ```bash
-ng generate component component-name
+git clone https://github.com/YOnlyLO/InthernetProgramming.git
+cd InthernetProgramming
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Запустите PostgreSQL и настройте строку подключения по инструкции backend. Затем из корня репозитория примените миграции и запустите API.
 
 ```bash
-ng generate --help
+dotnet ef database update --project backend/FriendWish.DataAccess --startup-project backend/FriendWish.Api
+dotnet run --project backend/FriendWish.Api --launch-profile http
 ```
 
-## Building
-
-To build the project run:
+В другом терминале из корня репозитория запустите Angular.
 
 ```bash
-ng build
+cd frontend
+npm ci
+npm start -- --host 127.0.0.1
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Откройте [http://127.0.0.1:4200](http://127.0.0.1:4200). Angular проксирует запросы `/api/*` на `http://127.0.0.1:5137`. Если API слушает другой порт, измените `target` в `proxy.conf.json` и перезапустите Angular. Для развёртывания настройте раздачу клиентской сборки и проксирование `/api` на одном домене. Маршруты Angular должны возвращать `index.html`.
 
-## Running unit tests
+После регистрации войдите с email и паролем. Профиль принимает URL аватара. Для проверки панели управления назначьте первого администратора по инструкции backend и войдите в его аккаунт заново.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Сборка и тесты
+
+В каталоге `frontend` выполните следующие команды.
 
 ```bash
-ng test
+npm run build
+npm test -- --watch=false
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Сборка сохраняется в `dist/friendwish/browser`.
