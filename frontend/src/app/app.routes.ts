@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AdminPage } from './admin-page';
 import { AuthPage } from './auth-page';
+import { FeedPage } from './feed-page';
 import { FriendPage } from './friend-page';
 import { FriendsPage } from './friends-page';
 import { ProfilePage } from './profile-page';
@@ -14,6 +15,12 @@ export const routes: Routes = [
     component: AuthPage,
     data: { register: true },
     title: 'Регистрация · FriendWish',
+  },
+  {
+    path: 'feed',
+    component: FeedPage,
+    canActivate: [authGuard],
+    title: 'Лента желаний · FriendWish',
   },
   {
     path: 'wishes',
@@ -45,6 +52,6 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     title: 'Управление · FriendWish',
   },
-  { path: '', pathMatch: 'full', redirectTo: 'wishes' },
-  { path: '**', redirectTo: 'wishes' },
+  { path: '', pathMatch: 'full', redirectTo: 'feed' },
+  { path: '**', redirectTo: 'feed' },
 ];

@@ -8,6 +8,7 @@ import { webUrl } from './page-state';
   imports: [CurrencyPipe],
   template: `
     <article class="panel wish-card">
+      <ng-content select="[wish-header]" />
       @if (webUrl(wish().imageUrl); as image) {
         <img class="wish-image" [src]="image" alt="" loading="lazy" referrerpolicy="no-referrer" />
       }

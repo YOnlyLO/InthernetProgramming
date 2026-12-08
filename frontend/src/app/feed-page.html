@@ -1,0 +1,31 @@
+<div class="page-heading">
+  <h1>Лента желаний</h1>
+  <button type="button" class="secondary" [disabled]="busy()" (click)="load()">Обновить</button>
+</div>
+@if (busy()) {
+  <p role="status">Загружаем желания друзей…</p>
+}
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@if (entries(); as items) {
+  @if (items.length) {
+    <div class="card-grid">
+      @for (entry of items; track entry.wish.id) {
+        <fw-wish-card [wish]="entry.wish">
+          <div wish-header class="feed-author">
+            <fw-user-label [user]="entry.friend" />
+            <time [attr.datetime]="entry.wish.createdAt">
+              {{ entry.wish.createdAt | date: 'd MMM, HH:mm' }}
+            </time>
+          </div>
+        </fw-wish-card>
+      }
+    </div>
+  } @else if (!error()) {
+    <div class="panel">
+      <p>Пока в ленте нет желаний. Здесь появятся желания, которые добавят твои друзья.</p>
+      <a routerLink="/friends">Перейти к друзьям</a>
+    </div>
+  }
+}
