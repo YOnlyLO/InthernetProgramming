@@ -62,7 +62,8 @@ main.shell {
 .header-layout,
 nav,
 .page-heading,
-.actions {
+.actions,
+.search-form {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -186,6 +187,9 @@ button.quiet {
   color: var(--green);
   border-color: var(--line);
 }
+button.danger {
+  background: var(--red);
+}
 .error {
   border-radius: 0.55rem;
   background: #faeae4;
@@ -193,11 +197,75 @@ button.quiet {
   padding: 0.75rem 1rem;
 }
 
-.columns {
+.columns,
+.card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 1rem;
   align-items: start;
+}
+.card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+}
+.wish-card {
+  margin-bottom: 0;
+}
+.wish-card p {
+  margin-block: 0.6rem;
+  white-space: pre-wrap;
+}
+.wish-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  background: var(--green-light);
+  margin-bottom: 0.8rem;
+}
+.price {
+  font-weight: 700;
+  color: var(--green);
+}
+.wish-card .actions {
+  margin-top: 1rem;
+}
+.search-form {
+  align-items: end;
+}
+.search-form label {
+  flex: 1 1 14rem;
+}
+.people-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.search-form + .people-list {
+  margin-top: 1rem;
+}
+.people-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding: 0.65rem 0;
+}
+.people-list li + li {
+  border-top: 1px solid var(--line);
+}
+.user-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.user-label:hover strong {
+  text-decoration: underline;
+}
+.user-label small {
+  display: block;
 }
 .avatar {
   width: 2.55rem;
@@ -228,6 +296,16 @@ dt {
 }
 dd {
   margin: 0;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.public-profile h1 {
+  margin-bottom: 0.4rem;
+}
+.public-profile p {
+  margin-top: 0;
 }
 .table-scroll {
   overflow: auto;

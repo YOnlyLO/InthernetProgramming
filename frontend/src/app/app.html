@@ -5,6 +5,8 @@
     >
     @if (session.user(); as user) {
       <nav aria-label="Основная навигация">
+        <a routerLink="/wishes" routerLinkActive="current">Мои желания</a>
+        <a routerLink="/friends" routerLinkActive="current">Друзья</a>
         <a routerLink="/profile" routerLinkActive="current">Профиль</a>
         @if (user.role === 'Admin') {
           <a routerLink="/admin" routerLinkActive="current">Управление</a>

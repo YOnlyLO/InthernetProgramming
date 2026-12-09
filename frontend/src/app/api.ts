@@ -23,6 +23,30 @@ export interface AdminUser extends Omit<Profile, 'avatarUrl'> {
   status: 'Active' | 'Blocked';
 }
 
+export interface FriendRequest {
+  id: string;
+  user: User;
+  requestedAt: string;
+}
+
+export interface FriendRequests {
+  incoming: FriendRequest[];
+  outgoing: FriendRequest[];
+}
+
+export interface WishInput {
+  title: string;
+  description: string | null;
+  price: number | null;
+  link: string | null;
+  imageUrl: string | null;
+}
+
+export interface Wish extends WishInput {
+  id: string;
+  userId: string;
+}
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
