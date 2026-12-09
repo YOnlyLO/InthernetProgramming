@@ -121,7 +121,7 @@ export class AuthPage extends PageState {
         password: this.password,
       });
       this.session.start(response.accessToken);
-      await this.router.navigate(['/wishes']);
+      await this.router.navigate(['/feed']);
     });
   }
 }

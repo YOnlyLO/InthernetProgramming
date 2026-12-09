@@ -45,6 +45,7 @@ export interface WishInput {
 export interface Wish extends WishInput {
   id: string;
   userId: string;
+  createdAt: string;
 }
 
 export class ApiError extends Error {
