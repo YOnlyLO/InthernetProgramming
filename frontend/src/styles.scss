@@ -327,3 +327,19 @@ th {
   font-weight: 600;
   font-size: 0.9rem;
 }
+
+.feed-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.feed-author time {
+  color: var(--muted);
+  font-size: 0.8rem;
+}

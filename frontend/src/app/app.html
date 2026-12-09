@@ -5,6 +5,7 @@
     >
     @if (session.user(); as user) {
       <nav aria-label="Основная навигация">
+        <a routerLink="/feed" routerLinkActive="current">Лента</a>
         <a routerLink="/wishes" routerLinkActive="current">Мои желания</a>
         <a routerLink="/friends" routerLinkActive="current">Друзья</a>
         <a routerLink="/profile" routerLinkActive="current">Профиль</a>
