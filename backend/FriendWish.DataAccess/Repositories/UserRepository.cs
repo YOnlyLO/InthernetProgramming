@@ -12,9 +12,8 @@ public class UserRepository(FriendWishDbContext context) : IUserRepository
 
     public async Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        var entity = await context.Users
-            .AsNoTracking()
-            .FirstOrDefaultAsync(user => user.Id == id, cancellationToken);
+        // EF сохраняет только поля, которые менялись в этом запросе.
+        var entity = await context.Users.FindAsync([id], cancellationToken);
 
         return entity?.ToDomain();
     }
@@ -95,6 +94,25 @@ public class UserRepository(FriendWishDbContext context) : IUserRepository
 
         user.CopyTo(entity);
         await context.SaveChangesOrConflictAsync(cancellationToken);
+    }
+
+    public async Task<bool> TryUpdateProfileAsync(
+        User user,
+        string? previousAvatarUrl,
+        bool updateName,
+        CancellationToken cancellationToken = default)
+    {
+        // Только запрос, изменивший ожидаемый аватар, получает право удалить его файл.
+        var updated = await context.Users
+            .Where(entity => entity.Id == user.Id && entity.AvatarUrl == previousAvatarUrl)
+            .ExecuteUpdateAsync(setters =>
+            {
+                setters.SetProperty(entity => entity.AvatarUrl, user.AvatarUrl);
+                if (updateName)
+                    setters.SetProperty(entity => entity.Name, user.Name);
+            }, cancellationToken);
+
+        return updated == 1;
     }
 
     /// <summary>
