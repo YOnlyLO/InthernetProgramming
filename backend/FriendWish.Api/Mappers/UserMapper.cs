@@ -1,3 +1,4 @@
+using FriendWish.Api.Avatars;
 using FriendWish.Api.Dtos.Admin;
 using FriendWish.Api.Dtos.Profile;
 using FriendWish.Api.Dtos.Users;
@@ -10,21 +11,21 @@ namespace FriendWish.Api.Mappers;
 /// </summary>
 internal static class UserMapper
 {
-    public static ProfileResponse ToProfileResponse(this User user)
+    public static ProfileResponse ToProfileResponse(this User user, HttpRequest request)
     {
         return new ProfileResponse(
             user.Id,
             user.Name,
             user.UserName,
             user.Email,
-            user.AvatarUrl,
+            AvatarStorage.ToPublicUrl(request, user.AvatarUrl),
             user.Role,
             user.CreatedAt);
     }
 
-    public static UserResponse ToUserResponse(this User user)
+    public static UserResponse ToUserResponse(this User user, HttpRequest request)
     {
-        return new UserResponse(user.Id, user.Name, user.UserName, user.AvatarUrl);
+        return new UserResponse(user.Id, user.Name, user.UserName, AvatarStorage.ToPublicUrl(request, user.AvatarUrl));
     }
 
     public static AdminUserResponse ToAdminUserResponse(this User user)

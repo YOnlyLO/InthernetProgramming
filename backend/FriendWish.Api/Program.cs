@@ -1,3 +1,4 @@
+using FriendWish.Api.Avatars;
 using FriendWish.Api.Extensions;
 using FriendWish.DataAccess;
 
@@ -8,6 +9,7 @@ var connectionString = builder.Configuration.GetConnectionString("FriendWish")
 
 builder.Services.AddDataAccess(connectionString);
 builder.Services.AddCoreServices();
+builder.Services.AddSingleton<AvatarStorage>();
 builder.Services.AddAuthServices(builder.Configuration);
 builder.Services.AddApiControllers();
 builder.Services.AddApiErrorHandling();
