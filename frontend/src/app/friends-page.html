@@ -1,0 +1,91 @@
+<h1>Друзья</h1>
+@if (busy()) {
+  <p role="status">Подождите…</p>
+}
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@if (notice()) {
+  <p role="status">{{ notice() }}</p>
+}
+<section class="panel">
+  <h2>Поиск пользователей</h2>
+  <form (ngSubmit)="search(searchInput.value)" class="search-form">
+    <label>Имя или юзернейм <input type="search" name="query" #searchInput /></label>
+    <button [disabled]="busy()">Найти</button>
+  </form>
+  @if (results(); as users) {
+    <ul class="people-list">
+      @for (user of users; track user.id) {
+        <li>
+          <fw-user-label [user]="user" />
+          @if (relationship(user.id); as status) {
+            <small>{{ status }}</small>
+          } @else if (connections()) {
+            <button type="button" class="secondary" [disabled]="busy()" (click)="invite(user.id)">
+              Добавить в друзья
+            </button>
+          }
+        </li>
+      } @empty {
+        <li>Пользователи не найдены.</li>
+      }
+    </ul>
+  }
+</section>
+@if (connections(); as data) {
+  <section class="panel">
+    <h2>Мои друзья</h2>
+    <ul class="people-list">
+      @for (friend of data.friends; track friend.id) {
+        <li>
+          <fw-user-label [user]="friend" />
+          <button type="button" class="quiet" [disabled]="busy()" (click)="remove(friend.id)">
+            Удалить из друзей
+          </button>
+        </li>
+      } @empty {
+        <li>В списке пока нет друзей.</li>
+      }
+    </ul>
+  </section>
+  <div class="columns">
+    <section class="panel">
+      <h2>Входящие заявки</h2>
+      <ul class="people-list">
+        @for (request of data.requests.incoming; track request.id) {
+          <li>
+            <fw-user-label [user]="request.user" />
+            <div class="actions">
+              <button type="button" [disabled]="busy()" (click)="respond(request.id, 'accept')">
+                Принять
+              </button>
+              <button
+                type="button"
+                class="secondary"
+                [disabled]="busy()"
+                (click)="respond(request.id, 'decline')"
+              >
+                Отклонить
+              </button>
+            </div>
+          </li>
+        } @empty {
+          <li>Нет входящих заявок.</li>
+        }
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Исходящие заявки</h2>
+      <ul class="people-list">
+        @for (request of data.requests.outgoing; track request.id) {
+          <li><fw-user-label [user]="request.user" /><small>Ожидает ответа</small></li>
+        } @empty {
+          <li>Нет исходящих заявок.</li>
+        }
+      </ul>
+    </section>
+  </div>
+} @else if (!busy()) {
+  <button type="button" class="secondary" (click)="load()">Повторить загрузку</button>
+}

@@ -1,15 +1,17 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Profile } from './api';
+import { Profile, User } from './api';
 import { PageState, webUrl } from './page-state';
+import { UserLabel } from './user-label';
 
 @Component({
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, UserLabel],
   templateUrl: './profile-page.html',
 })
 export class ProfilePage extends PageState implements OnInit {
   protected readonly profile = signal<Profile | null>(null);
+  protected readonly friends = signal<User[]>([]);
   protected readonly webUrl = webUrl;
   protected name = '';
   protected avatarUrl = '';
@@ -23,8 +25,12 @@ export class ProfilePage extends PageState implements OnInit {
 
   protected load() {
     return this.run(async () => {
-      const profile = await this.api.get<Profile>('profile');
+      const [profile, friends] = await Promise.all([
+        this.api.get<Profile>('profile'),
+        this.api.get<User[]>('friends'),
+      ]);
       this.profile.set(profile);
+      this.friends.set(friends);
       this.name = profile.name;
       this.avatarUrl = profile.avatarUrl ?? '';
     });

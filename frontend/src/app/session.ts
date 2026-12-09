@@ -58,6 +58,6 @@ export const authGuard: CanActivateFn = () =>
 export const adminGuard: CanActivateFn = () => {
   const identity = inject(Session).current();
   return (
-    identity?.role === 'Admin' || inject(Router).createUrlTree([identity ? '/profile' : '/login'])
+    identity?.role === 'Admin' || inject(Router).createUrlTree([identity ? '/wishes' : '/login'])
   );
 };

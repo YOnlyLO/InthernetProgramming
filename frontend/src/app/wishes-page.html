@@ -1,0 +1,75 @@
+<div class="page-heading">
+  <h1>Мои желания</h1>
+  <button type="button" [disabled]="busy() || !wishes()" (click)="edit()">Добавить желание</button>
+</div>
+@if (busy()) {
+  <p role="status">Подождите…</p>
+}
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@if (notice()) {
+  <p role="status">{{ notice() }}</p>
+}
+@if (draft; as item) {
+  <section class="panel form-panel">
+    <h2>{{ editingId ? 'Редактировать желание' : 'Новое желание' }}</h2>
+    <form #form="ngForm" (ngSubmit)="save(form, item)">
+      <label
+        >Название <input name="title" [(ngModel)]="item.title" required maxlength="200"
+      /></label>
+      <label
+        >Описание
+        <textarea name="description" [(ngModel)]="item.description" maxlength="1000"></textarea>
+      </label>
+      <label
+        >Ссылка на товар <input type="url" name="link" [(ngModel)]="item.link" maxlength="2048"
+      /></label>
+      <label
+        >Цена, ₽ <input type="number" name="price" [(ngModel)]="item.price" min="0" step="0.01"
+      /></label>
+      <label
+        >Ссылка на изображение
+        <input type="url" name="imageUrl" [(ngModel)]="item.imageUrl" maxlength="2048"
+      /></label>
+      <div class="actions">
+        <button [disabled]="busy()">Сохранить</button>
+        <button type="button" class="secondary" [disabled]="busy()" (click)="draft = null">
+          Отмена
+        </button>
+      </div>
+    </form>
+  </section>
+}
+@if (wishes(); as items) {
+  <div class="card-grid">
+    @for (wish of items; track wish.id) {
+      <fw-wish-card [wish]="wish">
+        @if (deletingId === wish.id) {
+          <p>Удалить это желание?</p>
+          <div class="actions">
+            <button type="button" class="danger" [disabled]="busy()" (click)="remove(wish.id)">
+              Да, удалить
+            </button>
+            <button type="button" class="secondary" [disabled]="busy()" (click)="deletingId = null">
+              Отмена
+            </button>
+          </div>
+        } @else {
+          <div class="actions">
+            <button type="button" class="secondary" [disabled]="busy()" (click)="edit(wish)">
+              Изменить
+            </button>
+            <button type="button" class="quiet" [disabled]="busy()" (click)="deletingId = wish.id">
+              Удалить
+            </button>
+          </div>
+        }
+      </fw-wish-card>
+    } @empty {
+      <p>В списке пока нет желаний.</p>
+    }
+  </div>
+} @else if (!busy()) {
+  <button type="button" class="secondary" (click)="load()">Повторить загрузку</button>
+}

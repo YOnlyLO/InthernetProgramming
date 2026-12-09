@@ -76,6 +76,16 @@
       </form>
     </section>
   </div>
+  <section class="panel">
+    <h2>Мои друзья</h2>
+    <ul class="people-list">
+      @for (friend of friends(); track friend.id) {
+        <li><fw-user-label [user]="friend" /></li>
+      } @empty {
+        <li>В списке пока нет друзей.</li>
+      }
+    </ul>
+  </section>
 } @else if (!busy()) {
   <button type="button" class="secondary" (click)="load()">Повторить загрузку</button>
 }
