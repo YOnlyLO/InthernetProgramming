@@ -1,1 +1,251 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  font-family: system-ui, sans-serif;
+  color: #24281f;
+  background: #f7f6ef;
+  --surface: #fffefa;
+  --ink: #24281f;
+  --muted: #555c4e;
+  --line: #dedfd3;
+  --green: #24523b;
+  --green-light: #e7eee1;
+  --red: #99372a;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 0.2em;
+}
+p {
+  line-height: 1.55;
+}
+small {
+  color: var(--muted);
+}
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}
+h1 {
+  margin: 0 0 1.35rem;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+:focus-visible {
+  outline: 3px solid #5b8259;
+  outline-offset: 3px;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+main.shell {
+  padding-block: clamp(2rem, 7vw, 4.5rem);
+}
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.header-layout,
+nav,
+.page-heading,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.header-layout {
+  min-height: 4.5rem;
+  justify-content: space-between;
+  padding-block: 0.65rem;
+}
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.brand span {
+  color: var(--green);
+  margin-right: 0.18rem;
+}
+nav a {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.55rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+nav a:hover,
+nav a.current {
+  background: var(--green-light);
+  color: var(--green);
+}
+.page-heading {
+  justify-content: space-between;
+  margin-bottom: 1.35rem;
+}
+.page-heading h1 {
+  margin: 0;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.auth-panel {
+  max-width: 430px;
+  margin: min(4vh, 3rem) auto;
+}
+.auth-panel h1 {
+  font-size: clamp(1.75rem, 6vw, 2.45rem);
+}
+.auth-panel form {
+  margin-bottom: 1.25rem;
+}
+.form-panel {
+  max-width: 620px;
+}
+form {
+  display: grid;
+  gap: 0.9rem;
+}
+form > button,
+form .actions {
+  justify-self: start;
+}
+form label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+form small {
+  margin-top: -0.5rem;
+}
+input,
+textarea,
+button {
+  font: inherit;
+}
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #b9bdb0;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.68rem 0.78rem;
+  border-radius: 0.5rem;
+}
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+button {
+  background: var(--green);
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  padding: 0.65rem 0.9rem;
+  min-height: 2.55rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  filter: brightness(0.91);
+}
+button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+button.secondary {
+  background: var(--green-light);
+  color: var(--green);
+}
+button.quiet {
+  background: transparent;
+  color: var(--green);
+  border-color: var(--line);
+}
+.error {
+  border-radius: 0.55rem;
+  background: #faeae4;
+  color: #7a2d21;
+  padding: 0.75rem 1rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.avatar {
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.avatar.large {
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 0.7rem;
+}
+.initials {
+  display: inline-grid;
+  place-items: center;
+  background: var(--green-light);
+  color: var(--green);
+  font-weight: 700;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+}
+.table-scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+th,
+td {
+  padding: 0.8rem 0.65rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}

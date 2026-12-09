@@ -1,0 +1,81 @@
+<h1>Мой профиль</h1>
+@if (busy()) {
+  <p role="status">Подождите…</p>
+}
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@if (notice()) {
+  <p role="status">{{ notice() }}</p>
+}
+@if (profile(); as user) {
+  <div class="columns">
+    <section class="panel">
+      @if (webUrl(user.avatarUrl); as avatar) {
+        <img [src]="avatar" class="avatar large" alt="" referrerpolicy="no-referrer" />
+      } @else {
+        <span class="avatar large initials" aria-hidden="true">{{
+          user.name.slice(0, 1).toUpperCase()
+        }}</span>
+      }
+      <h2>{{ user.name }}</h2>
+      <dl>
+        <dt>Юзернейм</dt>
+        <dd>@{{ user.userName }}</dd>
+        <dt>Email</dt>
+        <dd>{{ user.email }}</dd>
+        <dt>Роль</dt>
+        <dd>{{ user.role === 'Admin' ? 'Администратор' : 'Пользователь' }}</dd>
+        <dt>Дата регистрации</dt>
+        <dd>{{ user.createdAt | date: 'longDate' }}</dd>
+      </dl>
+      <form #profileForm="ngForm" (ngSubmit)="saveProfile(profileForm)">
+        <label
+          >Имя <input name="name" [(ngModel)]="name" required maxlength="100" autocomplete="name"
+        /></label>
+        <label
+          >Ссылка на аватар
+          <input type="url" name="avatarUrl" [(ngModel)]="avatarUrl" maxlength="2048"
+        /></label>
+        <button [disabled]="busy()">Сохранить профиль</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Смена пароля</h2>
+      <form #passwordForm="ngForm" (ngSubmit)="changePassword(passwordForm)">
+        <label
+          >Текущий пароль
+          <input
+            type="password"
+            name="current"
+            [(ngModel)]="currentPassword"
+            required
+            autocomplete="current-password"
+        /></label>
+        <label
+          >Новый пароль
+          <input
+            type="password"
+            name="new"
+            [(ngModel)]="newPassword"
+            required
+            minlength="8"
+            maxlength="128"
+            autocomplete="new-password"
+        /></label>
+        <label
+          >Повторите новый пароль
+          <input
+            type="password"
+            name="confirm"
+            [(ngModel)]="confirmNewPassword"
+            required
+            autocomplete="new-password"
+        /></label>
+        <button [disabled]="busy()">Изменить пароль</button>
+      </form>
+    </section>
+  </div>
+} @else if (!busy()) {
+  <button type="button" class="secondary" (click)="load()">Повторить загрузку</button>
+}
