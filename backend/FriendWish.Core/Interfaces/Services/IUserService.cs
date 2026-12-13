@@ -14,10 +14,11 @@ public interface IUserService
     /// </summary>
     Task<IReadOnlyList<User>> SearchAsync(Guid userId, string query, CancellationToken cancellationToken = default);
 
-    Task<User> UpdateProfileAsync(
+    Task<(User Profile, string? PreviousAvatarUrl)> UpdateProfileAsync(
         Guid userId,
-        string name,
+        string? name,
         string? avatarUrl,
+        bool requireCurrentAvatar = false,
         CancellationToken cancellationToken = default);
 
     Task ChangePasswordAsync(

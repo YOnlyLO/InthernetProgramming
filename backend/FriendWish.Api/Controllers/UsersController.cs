@@ -30,7 +30,7 @@ public class UsersController(IUserService userService, IWishService wishService)
     {
         var users = await userService.SearchAsync(User.GetUserId(), query ?? string.Empty, cancellationToken);
 
-        return users.Select(user => user.ToUserResponse()).ToList();
+        return users.Select(user => user.ToUserResponse(Request)).ToList();
     }
 
     /// <summary>
@@ -44,7 +44,7 @@ public class UsersController(IUserService userService, IWishService wishService)
         var user = await userService.GetByIdAsync(id, cancellationToken)
             ?? throw new NotFoundException("Пользователь не найден.");
 
-        return user.ToUserResponse();
+        return user.ToUserResponse(Request);
     }
 
     /// <summary>

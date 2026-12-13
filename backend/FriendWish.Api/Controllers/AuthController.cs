@@ -37,7 +37,7 @@ public class AuthController(IAuthService authService) : ControllerBase
             nameof(UsersController.GetById),
             "Users",
             new { id = user.Id },
-            user.ToProfileResponse());
+            user.ToProfileResponse(Request));
     }
 
     /// <summary>

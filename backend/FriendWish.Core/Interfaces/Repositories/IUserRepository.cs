@@ -24,4 +24,10 @@ public interface IUserRepository
     Task AddAsync(User user, CancellationToken cancellationToken = default);
 
     Task UpdateAsync(User user, CancellationToken cancellationToken = default);
+
+    Task<bool> TryUpdateProfileAsync(
+        User user,
+        string? previousAvatarUrl,
+        bool updateName,
+        CancellationToken cancellationToken = default);
 }

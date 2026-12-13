@@ -32,19 +32,28 @@ public class UserService(IUserRepository userRepository, IPasswordHasher passwor
             .ToList();
     }
 
-    public async Task<User> UpdateProfileAsync(
+    public async Task<(User Profile, string? PreviousAvatarUrl)> UpdateProfileAsync(
         Guid userId,
-        string name,
+        string? name,
         string? avatarUrl,
+        bool requireCurrentAvatar = false,
         CancellationToken cancellationToken = default)
     {
         var user = await userRepository.GetRequiredAsync(userId, cancellationToken);
 
-        user.ChangeName(name);
+        var previousAvatarUrl = user.AvatarUrl;
+        if (requireCurrentAvatar && previousAvatarUrl != avatarUrl)
+            throw new ConflictException("Аватар уже изменился. Обновите профиль и повторите попытку.");
+
+        if (name is not null)
+            user.ChangeName(name);
+
         user.ChangeAvatar(avatarUrl);
 
-        await userRepository.UpdateAsync(user, cancellationToken);
-        return user;
+        if (!await userRepository.TryUpdateProfileAsync(user, previousAvatarUrl, name is not null, cancellationToken))
+            throw new ConflictException("Аватар уже изменился. Обновите профиль и повторите попытку.");
+
+        return (user, previousAvatarUrl);
     }
 
     public async Task ChangePasswordAsync(

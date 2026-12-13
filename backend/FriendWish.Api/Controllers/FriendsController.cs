@@ -26,7 +26,7 @@ public class FriendsController(IFriendshipService friendshipService) : Controlle
     {
         var friends = await friendshipService.GetFriendsAsync(User.GetUserId(), cancellationToken);
 
-        return friends.Select(friend => friend.ToUserResponse()).ToList();
+        return friends.Select(friend => friend.ToUserResponse(Request)).ToList();
     }
 
     /// <summary>
@@ -42,8 +42,8 @@ public class FriendsController(IFriendshipService friendshipService) : Controlle
         var outgoing = await friendshipService.GetOutgoingRequestsAsync(userId, cancellationToken);
 
         return new FriendRequestsResponse(
-            incoming.Select(request => request.ToResponse()).ToList(),
-            outgoing.Select(request => request.ToResponse()).ToList());
+            incoming.Select(request => request.ToResponse(Request)).ToList(),
+            outgoing.Select(request => request.ToResponse(Request)).ToList());
     }
 
     /// <summary>

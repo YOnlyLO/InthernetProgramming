@@ -16,11 +16,11 @@ internal static class FriendshipMapper
             friendship.RespondedAt);
     }
 
-    public static FriendRequestResponse ToResponse(this FriendRequest request)
+    public static FriendRequestResponse ToResponse(this FriendRequest request, HttpRequest httpRequest)
     {
         return new FriendRequestResponse(
             request.Friendship.Id,
-            request.User.ToUserResponse(),
+            request.User.ToUserResponse(httpRequest),
             request.Friendship.RequestedAt);
     }
 }
