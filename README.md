@@ -14,8 +14,28 @@
 
 ## Локальный запуск
 
-- [Настройка базы и запуск backend](backend/README.md).
-- [Настройка и запуск frontend](frontend/README.md).
+1. Установите .NET SDK 10 и PostgreSQL. [Настройте подключение, примените миграции и запустите API](backend/README.md#запуск).
+2. В другом терминале [установите зависимости и запустите Angular](frontend/README.md#локальный-запуск). Откройте [FriendWish](http://127.0.0.1:4200). Клиент отправляет запросы через прокси на порт 5137.
+
+## Тесты
+
+Команды выполняются из корня репозитория после установки зависимостей.
+
+| Набор | Команда |
+| --- | --- |
+| [Angular и Vitest](frontend/README.md#сборка-и-тесты) | `npm --prefix frontend test -- --watch=false` |
+| [Модульные тесты backend](backend/README.md#тесты) | `dotnet test backend/FriendWish.Tests --filter Category=Unit` |
+| [HTTP API и PostgreSQL](backend/README.md#интеграционные-тесты-api) | `dotnet test backend/FriendWish.Tests --filter Category=Integration` |
+| [Дружба и администрирование в Chromium](backend/README.md#браузерные-сценарии) | `dotnet test backend/FriendWish.Tests --filter Category=E2E` |
+
+Перед интеграционными и браузерными тестами задайте `FRIENDWISH_TEST_POSTGRES` для локального PostgreSQL. Для E2E также соберите Angular и установите Chromium по [инструкции Playwright](backend/README.md#браузерные-сценарии). Тесты сами запускают сервер и создают временные базы.
+
+Для полного прогона выполните обе команды в одной сессии после подготовки окружения.
+
+```bash
+npm --prefix frontend test -- --watch=false
+dotnet test backend/FriendWish.slnx
+```
 
 ## Планируемые задачи по спринтам
 

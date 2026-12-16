@@ -44,7 +44,7 @@ public class ApiFixture : IAsyncLifetime
             Configure(builder);
         });
         if (Browser)
-            factory.UseKestrel(0);
+            factory.UseKestrel(options => options.Listen(IPAddress.Loopback, 0));
 
         await using var scope = Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<FriendWishDbContext>();
