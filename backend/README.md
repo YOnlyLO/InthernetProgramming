@@ -9,6 +9,7 @@ REST API на ASP.NET Core (.NET 10) с хранением данных в Postg
 | `FriendWish.Core`       | Доменные модели, правила валидации, сервисы с бизнес-логикой, интерфейсы репозиториев |
 | `FriendWish.DataAccess` | EF Core: сущности, конфигурации, `DbContext`, репозитории, миграции                   |
 | `FriendWish.Api`        | Контроллеры, DTO, JWT и хэширование паролей, обработка ошибок, Swagger                |
+| `FriendWish.Tests`      | Модульные тесты, интеграционные проверки API и браузерные сценарии на xUnit           |
 
 ## Требования
 
@@ -115,3 +116,63 @@ UPDATE users SET role = 'Admin' WHERE email = 'admin@example.com';
 | 403    | Нет прав: чужое желание, список не-друга, админ-метод, заблокированный вход |
 | 404    | Запись не найдена                                                         |
 | 409    | Конфликт: email или юзернейм заняты, заявка уже отправлена                |
+
+## Тесты
+
+Команды выполняются из корня репозитория в PowerShell. Наборы разделены по признаку `Category`.
+Модульные тесты используют Moq и запускаются без PostgreSQL и браузера.
+
+```powershell
+dotnet test backend/FriendWish.Tests --filter Category=Unit
+```
+
+### Интеграционные тесты API
+
+Запустите локальный PostgreSQL и укажите подключение для тестов. Роли нужны доступ к базе
+`postgres` и право `CREATEDB`. Если локальное подключение уже сохранено в user-secrets API,
+его можно передать в текущий процесс без вывода пароля.
+
+```powershell
+$env:FRIENDWISH_TEST_POSTGRES = (dotnet user-secrets list --project backend/FriendWish.Api |
+    Select-String '^ConnectionStrings:FriendWish = ').Line -replace '^ConnectionStrings:FriendWish = ', ''
+dotnet test backend/FriendWish.Tests --filter Category=Integration
+```
+
+Для отдельного тестового экземпляра задайте `FRIENDWISH_TEST_POSTGRES` вручную в формате
+`Host=localhost;Port=5432;Username=...;Password=...`. Используйте только локальный тестовый сервер.
+Имя базы из строки игнорируется. Каждый класс тестов создаёт свою БД `friendwish_test_<GUID>`,
+применяет миграции EF Core, запускает API с отдельным ключом JWT и удаляет свою БД при завершении.
+При принудительной остановке процесса временная БД может остаться на сервере.
+
+### Браузерный сценарий администратора
+
+Потребуются те же настройки PostgreSQL, Node.js 24 и npm. Подготовьте сборку Angular и Chromium.
+После изменения frontend повторите сборку Angular.
+
+```powershell
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build -- --configuration development
+dotnet build backend/FriendWish.slnx
+node backend/FriendWish.Tests/bin/Debug/net10.0/.playwright/package/cli.js install chromium --only-shell
+dotnet test backend/FriendWish.Tests --no-build --filter Category=E2E
+```
+
+Тест сам запускает Kestrel на свободном локальном порту и отдаёт с него Angular и API.
+Отдельно запускать API или `ng serve` не требуется. Два пользователя регистрируются через API.
+Первый получает роль администратора в тестовой БД. В двух независимых сессиях Chromium проверяются
+назначение роли, блокировка, отказ во входе, разблокировка и доступ нового администратора к панели.
+
+Для следующего сценария используйте `IClassFixture<BrowserFixture>`. Откройте `/register` относительно
+`api.Address` для регистрации через интерфейс. Второго пользователя можно создать через
+`ApiFixture.RegisterAsync(api.Client(), "friend")`. Логин для входа будет `friend@example.test`,
+пароль задаёт `ApiFixture.Password`. Внутри одного класса выбирайте уникальные имена для каждого теста.
+
+### Общий прогон backend
+
+После подготовки PostgreSQL, Angular и Chromium в той же сессии PowerShell выполните
+
+```powershell
+dotnet test backend/FriendWish.slnx
+```
+
+Этот запуск включает Unit, Integration и E2E. Тесты Angular на Vitest запускаются отдельно.
