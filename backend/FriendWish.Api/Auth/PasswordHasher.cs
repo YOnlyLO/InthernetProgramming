@@ -54,7 +54,10 @@ internal sealed class PasswordHasher : IPasswordHasher
             return false;
         }
 
-        var actualHash = Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, HashAlgorithm, expectedHash.Length);
+        if (salt.Length != SaltSize || expectedHash.Length != HashSize)
+            return false;
+
+        var actualHash = Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, HashAlgorithm, HashSize);
 
         // Сравнение за постоянное время: по времени ответа нельзя подобрать хэш побайтно.
         return CryptographicOperations.FixedTimeEquals(actualHash, expectedHash);
