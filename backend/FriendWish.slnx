@@ -2,4 +2,5 @@
   <Project Path="FriendWish.Api/FriendWish.Api.csproj" />
   <Project Path="FriendWish.Core/FriendWish.Core.csproj" />
   <Project Path="FriendWish.DataAccess/FriendWish.DataAccess.csproj" />
+  <Project Path="FriendWish.Tests/FriendWish.Tests.csproj" />
 </Solution>
